@@ -1,0 +1,15 @@
+//@version=6
+indicator("Candle POC (Point of Control) — per candle", overlay=true, max_lines_count=500)
+
+// Inputs
+lineColor   = input.color(defval=color.red, title="POC Line Color")
+lineTransp  = input.int(defval=20,    title="Line Transparency (0-100)", minval=0, maxval=100)
+lineWidth   = input.int(defval=1,     title="Line Thickness (px)", minval=1, maxval=3)
+
+// POC calc (approximation): hlc3 (works for time-based and Renko)
+poc = (high + low + close) / 3
+
+// Draw a thin horizontal line per confirmed candle.
+// NOTE: the line.new call is written on ONE line to avoid the Pine parser error you saw.
+if barstate.isconfirmed
+    line.new(bar_index, poc, bar_index + 1, poc, xloc = xloc.bar_index, extend = extend.none, color = color.new(lineColor, lineTransp), width = lineWidth)
